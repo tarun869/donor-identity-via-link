@@ -1,0 +1,132 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 480" width="900" height="480" font-family="'Inter', system-ui, sans-serif">
+  <!-- Background -->
+  <rect width="900" height="480" fill="#F6F9FC" rx="16"/>
+
+  <!-- Title -->
+  <text x="450" y="36" text-anchor="middle" font-size="15" font-weight="700" fill="#0A2540">Donor Identity via Link — Architecture</text>
+  <text x="450" y="54" text-anchor="middle" font-size="11" fill="#8898AA">Stripe Item #10 · Three-Engine Programmable Giving</text>
+
+  <!-- ── Step labels ── -->
+
+  <!-- 1. User Chat -->
+  <rect x="20" y="90" width="140" height="64" rx="10" fill="#635BFF"/>
+  <text x="90" y="117" text-anchor="middle" font-size="12" font-weight="600" fill="white">User Chat</text>
+  <text x="90" y="133" text-anchor="middle" font-size="10" fill="#C5C3FF">/onboarding/chat</text>
+  <text x="90" y="147" text-anchor="middle" font-size="10" fill="#C5C3FF">Natural language</text>
+
+  <!-- Arrow 1→2 -->
+  <line x1="160" y1="122" x2="195" y2="122" stroke="#635BFF" stroke-width="2" marker-end="url(#arrow-purple)"/>
+  <text x="177" y="115" text-anchor="middle" font-size="9" fill="#635BFF">intent</text>
+
+  <!-- 2. Rule Creation Engine -->
+  <rect x="196" y="80" width="148" height="84" rx="10" fill="white" stroke="#635BFF" stroke-width="2"/>
+  <text x="270" y="104" text-anchor="middle" font-size="11" font-weight="700" fill="#635BFF">Rule Creation Engine</text>
+  <text x="270" y="120" text-anchor="middle" font-size="9" fill="#8898AA">Anthropic Messages API</text>
+  <text x="270" y="134" text-anchor="middle" font-size="9" fill="#8898AA">+ deterministic fallback</text>
+  <text x="270" y="150" text-anchor="middle" font-size="9" fill="#8898AA">§4.1</text>
+
+  <!-- Arrow 2→3 -->
+  <line x1="344" y1="122" x2="379" y2="122" stroke="#0A2540" stroke-width="2" marker-end="url(#arrow-dark)"/>
+  <text x="361" y="115" text-anchor="middle" font-size="9" fill="#0A2540">DonorRule</text>
+
+  <!-- 3. DonorRule DB -->
+  <rect x="380" y="90" width="130" height="64" rx="10" fill="#0A2540"/>
+  <text x="445" y="117" text-anchor="middle" font-size="12" font-weight="600" fill="white">DonorRule</text>
+  <text x="445" y="133" text-anchor="middle" font-size="10" fill="#8898AA">Prisma + SQLite</text>
+  <text x="445" y="147" text-anchor="middle" font-size="10" fill="#8898AA">v0 schema</text>
+
+  <!-- Arrow 3→4 (down) -->
+  <line x1="445" y1="154" x2="445" y2="199" stroke="#0A2540" stroke-width="2" marker-end="url(#arrow-dark)"/>
+  <text x="460" y="180" font-size="9" fill="#0A2540">matches</text>
+
+  <!-- 4. Trigger Engine -->
+  <rect x="345" y="200" width="200" height="100" rx="10" fill="white" stroke="#FF5996" stroke-width="2"/>
+  <text x="445" y="224" text-anchor="middle" font-size="11" font-weight="700" fill="#FF5996">Trigger Engine</text>
+  <text x="445" y="240" text-anchor="middle" font-size="9" fill="#8898AA">§4.2</text>
+  <!-- Sources inside -->
+  <rect x="355" y="248" width="80" height="26" rx="6" fill="#FFF0F5"/>
+  <text x="395" y="265" text-anchor="middle" font-size="9" fill="#FF5996" font-weight="600">📅 Scheduler</text>
+  <rect x="445" y="248" width="90" height="26" rx="6" fill="#FFF0F5"/>
+  <text x="490" y="265" text-anchor="middle" font-size="9" fill="#FF5996" font-weight="600">🌊 FEMA API</text>
+  <text x="445" y="293" text-anchor="middle" font-size="9" fill="#8898AA">→ TriggerEvent</text>
+
+  <!-- FEMA label outside -->
+  <rect x="560" y="220" width="120" height="42" rx="8" fill="#E3F2FD" stroke="#B3D9F8" stroke-width="1"/>
+  <text x="620" y="239" text-anchor="middle" font-size="10" font-weight="600" fill="#0A2540">fema.gov/api</text>
+  <text x="620" y="254" text-anchor="middle" font-size="9" fill="#8898AA">DisasterDeclarations</text>
+  <line x1="545" y1="262" x2="560" y2="248" stroke="#B3D9F8" stroke-width="1.5" stroke-dasharray="4,3"/>
+
+  <!-- Scheduler label -->
+  <rect x="190" y="220" width="110" height="42" rx="8" fill="#EEF2FF" stroke="#C5C3FF" stroke-width="1"/>
+  <text x="245" y="239" text-anchor="middle" font-size="10" font-weight="600" fill="#635BFF">node-cron</text>
+  <text x="245" y="254" text-anchor="middle" font-size="9" fill="#8898AA">day-of-month match</text>
+  <line x1="345" y1="262" x2="300" y2="248" stroke="#C5C3FF" stroke-width="1.5" stroke-dasharray="4,3"/>
+
+  <!-- Arrow 4→5 -->
+  <line x1="445" y1="300" x2="445" y2="339" stroke="#FF5996" stroke-width="2" marker-end="url(#arrow-pink)"/>
+
+  <!-- 5. Decision Engine -->
+  <rect x="345" y="340" width="200" height="84" rx="10" fill="white" stroke="#00D924" stroke-width="2"/>
+  <text x="445" y="364" text-anchor="middle" font-size="11" font-weight="700" fill="#00D924">Decision Engine</text>
+  <text x="445" y="379" text-anchor="middle" font-size="9" fill="#8898AA">6-factor scoring · §4.3</text>
+  <text x="445" y="394" text-anchor="middle" font-size="9" fill="#8898AA">relevance · geo · verification</text>
+  <text x="445" y="409" text-anchor="middle" font-size="9" fill="#8898AA">urgency · history · payment compat</text>
+
+  <!-- Arrow 5→6 -->
+  <line x1="545" y1="382" x2="594" y2="382" stroke="#00D924" stroke-width="2" marker-end="url(#arrow-green)"/>
+  <text x="569" y="375" text-anchor="middle" font-size="9" fill="#00D924">decision</text>
+
+  <!-- 6. Approval Card -->
+  <rect x="595" y="340" width="140" height="84" rx="10" fill="white" stroke="#FF5996" stroke-width="2" stroke-dasharray="6,3"/>
+  <text x="665" y="372" text-anchor="middle" font-size="11" font-weight="700" fill="#FF5996">Approval Card</text>
+  <text x="665" y="388" text-anchor="middle" font-size="9" fill="#8898AA">Donor taps Approve</text>
+  <text x="665" y="403" text-anchor="middle" font-size="9" fill="#8898AA">or Reject</text>
+  <text x="665" y="417" text-anchor="middle" font-size="9" fill="#8898AA">approval-required mode</text>
+
+  <!-- Arrow 6→7 -->
+  <line x1="735" y1="382" x2="760" y2="382" stroke="#635BFF" stroke-width="2" marker-end="url(#arrow-purple)"/>
+
+  <!-- 7. Stripe Link -->
+  <rect x="761" y="340" width="118" height="84" rx="10" fill="#635BFF"/>
+  <text x="820" y="372" text-anchor="middle" font-size="12" font-weight="700" fill="white">Stripe Link</text>
+  <text x="820" y="388" text-anchor="middle" font-size="10" fill="#C5C3FF">Checkout Session</text>
+  <text x="820" y="403" text-anchor="middle" font-size="10" fill="#C5C3FF">Webhook verified</text>
+  <text x="820" y="418" text-anchor="middle" font-size="10" fill="#C5C3FF">→ Donation row</text>
+
+  <!-- Webhook feedback arrow -->
+  <path d="M 820 424 Q 820 455 740 455 Q 445 455 445 430" stroke="#635BFF" stroke-width="1.5" fill="none" stroke-dasharray="5,3" marker-end="url(#arrow-purple-sm)"/>
+  <text x="630" y="468" text-anchor="middle" font-size="9" fill="#635BFF">checkout.session.completed webhook → mark executed</text>
+
+  <!-- Arrowhead markers -->
+  <defs>
+    <marker id="arrow-purple" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L8,3 z" fill="#635BFF"/>
+    </marker>
+    <marker id="arrow-dark" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L8,3 z" fill="#0A2540"/>
+    </marker>
+    <marker id="arrow-pink" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L8,3 z" fill="#FF5996"/>
+    </marker>
+    <marker id="arrow-green" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L8,3 z" fill="#00D924"/>
+    </marker>
+    <marker id="arrow-purple-sm" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L6,3 z" fill="#635BFF"/>
+    </marker>
+  </defs>
+
+  <!-- Legend -->
+  <rect x="20" y="380" width="290" height="80" rx="8" fill="white" stroke="#E3E8EE" stroke-width="1"/>
+  <text x="30" y="400" font-size="10" font-weight="600" fill="#0A2540">Legend</text>
+  <rect x="30" y="408" width="14" height="10" rx="2" fill="#635BFF"/>
+  <text x="50" y="418" font-size="9" fill="#8898AA">Rule Creation / Stripe payment</text>
+  <rect x="30" y="424" width="14" height="10" rx="2" fill="#FF5996"/>
+  <text x="50" y="434" font-size="9" fill="#8898AA">Trigger events</text>
+  <rect x="30" y="440" width="14" height="10" rx="2" fill="#00D924"/>
+  <text x="50" y="450" font-size="9" fill="#8898AA">Decision output</text>
+  <rect x="150" y="408" width="14" height="10" rx="2" fill="#0A2540"/>
+  <text x="170" y="418" font-size="9" fill="#8898AA">Database / persisted state</text>
+  <line x1="150" y1="430" x2="164" y2="430" stroke="#8898AA" stroke-width="1.5" stroke-dasharray="4,2"/>
+  <text x="170" y="434" font-size="9" fill="#8898AA">External service</text>
+</svg>

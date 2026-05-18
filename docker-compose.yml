@@ -1,0 +1,34 @@
+version: "3.9"
+
+# For SQLite-based dev, docker-compose is optional.
+# This is provided for teams that want to run the full stack in containers.
+
+services:
+  api:
+    build:
+      context: ./apps/api
+      dockerfile: Dockerfile
+    ports:
+      - "4242:4242"
+    environment:
+      - DATABASE_URL=file:./prod.db
+      - PORT=4242
+      - WEB_URL=http://web:3000
+    env_file:
+      - .env
+    volumes:
+      - api-data:/app/prisma
+
+  web:
+    build:
+      context: ./apps/web
+      dockerfile: Dockerfile
+    ports:
+      - "3000:3000"
+    environment:
+      - NEXT_PUBLIC_API_URL=http://api:4242
+    depends_on:
+      - api
+
+volumes:
+  api-data:

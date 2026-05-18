@@ -1,0 +1,174 @@
+// This is the Prisma schema for Donor Identity via Link.
+// It maps directly to the DonorRule schema from the report (§3).
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Donor {
+  id               String     @id @default(cuid())
+  name             String
+  email            String     @unique
+  stripeCustomerId String?
+  createdAt        DateTime   @default(now())
+  updatedAt        DateTime   @updatedAt
+
+  rules      DonorRule[]
+  donations  Donation[]
+  approvals  Approval[]
+}
+
+model DonorRule {
+  id      String @id @default(cuid())
+  donorId String
+  version Int    @default(1)
+
+  // Stored as JSON strings in SQLite
+  budget          String // JSON: { amount, currency, frequency }
+  causes          String // JSON: string[]
+  geoPreference   String // JSON: string[]
+  constraints     String // JSON: string[]
+  triggers        String // JSON: trigger[]
+  style           String
+  approvalRequired Boolean @default(true)
+  caps            String  // JSON: { perEvent, perMonth }
+  notes           String?
+
+  active    Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  donor         Donor          @relation(fields: [donorId], references: [id], onDelete: Cascade)
+  triggerEvents TriggerEvent[]
+  decisions     Decision[]
+
+  @@index([donorId])
+}
+
+model Nonprofit {
+  id          String @id @default(cuid())
+  name        String
+  ein         String @unique
+  nteeCode    String
+  causes      String // JSON: string[]
+  state       String
+  description String
+
+  verified501c3        Boolean @default(true)
+  charityRating        Int     @default(4) // 1–4 (4 = highest)
+  acceptsStripe        Boolean @default(true)
+  activeCampaign       Boolean @default(false)
+  activeCampaignLabel  String?
+  website              String?
+
+  createdAt DateTime @default(now())
+
+  decisions Decision[]
+  donations Donation[]
+}
+
+model TriggerEvent {
+  id         String   @id @default(cuid())
+  donorRuleId String
+  type       String   // 'scheduled' | 'natural_disaster'
+  severity   Int      @default(5)
+  location   String?
+  causeTags  String   // JSON: string[]
+  suggestedAmount Float
+  rawPayload  String? // JSON: original FEMA record or scheduler info
+  firedAt    DateTime @default(now())
+
+  donorRule DonorRule  @relation(fields: [donorRuleId], references: [id])
+  decisions Decision[]
+  approval  Approval?
+
+  @@index([donorRuleId])
+}
+
+model Decision {
+  id             String @id @default(cuid())
+  triggerEventId String
+  donorRuleId    String
+  nonprofitId    String
+
+  score           Float
+  amount          Float
+  reason          String
+  scoreBreakdown  String // JSON: { relevance, geoMatch, verification, urgency, donorHistory, paymentCompat }
+
+  createdAt DateTime @default(now())
+
+  triggerEvent TriggerEvent @relation(fields: [triggerEventId], references: [id])
+  donorRule    DonorRule    @relation(fields: [donorRuleId], references: [id])
+  nonprofit    Nonprofit    @relation(fields: [nonprofitId], references: [id])
+  approval     Approval?
+
+  @@index([triggerEventId])
+}
+
+model Approval {
+  id             String @id @default(cuid())
+  donorId        String
+  triggerEventId String @unique
+  decisionId     String @unique
+
+  status    String   @default("pending") // 'pending' | 'approved' | 'rejected' | 'executed'
+  amount    Float
+  reason    String
+  headline  String
+
+  stripeSessionId String?
+  stripePaymentId String?
+  stripeSessionUrl String?
+
+  createdAt  DateTime  @default(now())
+  updatedAt  DateTime  @updatedAt
+  executedAt DateTime?
+
+  donor        Donor        @relation(fields: [donorId], references: [id])
+  triggerEvent TriggerEvent @relation(fields: [triggerEventId], references: [id])
+  decision     Decision     @relation(fields: [decisionId], references: [id])
+  donation     Donation?
+
+  @@index([donorId, status])
+}
+
+model Donation {
+  id         String @id @default(cuid())
+  donorId    String
+  nonprofitId String
+  approvalId String @unique
+
+  amount          Float
+  currency        String @default("usd")
+  stripePaymentId String?
+
+  createdAt DateTime @default(now())
+
+  donor     Donor     @relation(fields: [donorId], references: [id])
+  nonprofit Nonprofit @relation(fields: [nonprofitId], references: [id])
+  approval  Approval  @relation(fields: [approvalId], references: [id])
+}
+
+model FemaCache {
+  id          String   @id @default(cuid())
+  cacheKey    String   @unique
+  data        String   // JSON
+  fetchedAt   DateTime @default(now())
+  expiresAt   DateTime
+}
+
+model WebhookEvent {
+  id          String   @id @default(cuid())
+  stripeEventId String @unique
+  type        String
+  processed   Boolean  @default(false)
+  payload     String   // JSON
+  processedAt DateTime?
+  createdAt   DateTime @default(now())
+}

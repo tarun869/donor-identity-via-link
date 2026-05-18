@@ -1,0 +1,83 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --stripe-purple: #635BFF;
+  --stripe-dark: #0A2540;
+  --stripe-light: #F6F9FC;
+  --stripe-green: #00D924;
+  --stripe-pink: #FF5996;
+  --stripe-cyan: #11EFE3;
+  --stripe-border: #E3E8EE;
+}
+
+@layer base {
+  body {
+    @apply bg-stripe-light text-stripe-dark antialiased;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+
+  * {
+    @apply border-stripe-border;
+  }
+}
+
+@layer components {
+  .card {
+    @apply bg-white rounded-card shadow-card border border-stripe-border;
+  }
+
+  .btn-primary {
+    @apply bg-stripe-purple text-white px-5 py-2.5 rounded-lg font-medium
+           hover:bg-[#5851e6] active:bg-[#4c46cc] transition-colors duration-150
+           focus:outline-none focus:ring-2 focus:ring-stripe-purple focus:ring-offset-2;
+  }
+
+  .btn-outline {
+    @apply border border-stripe-purple text-stripe-purple px-5 py-2.5 rounded-lg font-medium
+           hover:bg-stripe-purple hover:text-white transition-colors duration-150
+           focus:outline-none focus:ring-2 focus:ring-stripe-purple focus:ring-offset-2;
+  }
+
+  .btn-green {
+    @apply bg-stripe-green text-stripe-dark px-5 py-2.5 rounded-lg font-semibold
+           hover:bg-[#00bc20] active:bg-[#00a41c] transition-colors duration-150
+           focus:outline-none focus:ring-2 focus:ring-stripe-green focus:ring-offset-2;
+  }
+
+  .btn-ghost {
+    @apply border border-stripe-border text-stripe-dark px-5 py-2.5 rounded-lg font-medium
+           hover:bg-stripe-light transition-colors duration-150
+           focus:outline-none focus:ring-2 focus:ring-stripe-border focus:ring-offset-2;
+  }
+
+  .pill {
+    @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium
+           bg-stripe-light text-stripe-dark border border-stripe-border;
+  }
+
+  .section-label {
+    @apply text-xs font-semibold uppercase tracking-wider text-gray-400 mb-2;
+  }
+}
+
+/* Gradient hero noise overlay */
+.noise-overlay {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.08'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 200px 200px;
+}
+
+/* Gradient animation */
+@keyframes gradientShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.hero-gradient {
+  background: linear-gradient(135deg, #635BFF 0%, #11EFE3 50%, #00D924 100%);
+  background-size: 200% 200%;
+  animation: gradientShift 8s ease infinite;
+}
